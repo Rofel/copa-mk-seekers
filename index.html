@@ -518,7 +518,7 @@ function vPlayer(name){
     h('tbody',null,Object.entries(p.heroes).sort((a,b)=>b[1].n-a[1].n).map(([n,o])=>h('tr',null,h('td',null,n),h('td',{class:'n'},o.n),h('td',{class:'n'},o.w),h('td',{class:'n'},o.k+'/'+o.d+'/'+o.a)))))));
   v.append(h('h2',null,'Partidas'),h('div',{class:'tablewrap'},h('table',null,h('thead',null,h('tr',null,['Fim','Fase','Contra','Resultado','Herói','K/D/A','Dano','Gold',''].map((t,i)=>h('th',{class:i>4?'n':''},t)))),
     h('tbody',null,p.games.slice().sort((a,b)=>a.g.n-b.g.n).map(({g,p:pp})=>{const opp=pp.side===1?g.teamB:g.teamA;return h('tr',{class:'link',onclick:()=>location.hash='#/partidas/'+g.id},
-      h('td',{class:'mute'},g.time),h('td',null,g.label),h('td',null,tdot(opp),tn(opp)),h('td',null,h('span',{class:'pill '+(pp.win?'w':'l')},pp.win?'Vitória':'Derrota')+' '),h('td',null,pp.hero),
+      h('td',{class:'mute'},g.time),h('td',null,g.label),h('td',null,tdot(opp),tn(opp)),h('td',null,h('span',{class:'pill '+(pp.win?'w':'l')},pp.win?'Vitória':'Derrota')),h('td',null,pp.hero),
       h('td',{class:'n'},pp.k+'/'+pp.d+'/'+pp.a),h('td',{class:'n'},fmt(pp.dmg)),h('td',{class:'n'},fmt(pp.gold)),h('td',{class:'n'},pp.mvpGame?h('span',{class:'pill g'},'MVP'):''));})))));
   return v;
 }
